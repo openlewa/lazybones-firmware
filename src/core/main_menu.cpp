@@ -4,6 +4,20 @@
 #include <globals.h>
 
 MainMenu::MainMenu() {
+#if defined(LAZYBONES_DEVICE)
+    // Lazybones firmware: STEM/gaming focus.
+    // Show new features first, then safe utilities; offensive tools excluded.
+    _menuItems = {
+        &tamaFiMenu,
+        &haVoiceMenu,
+        &calcMenu,
+        &wifiMenu,   // WiFi connect/config only (attacks gated in WifiMenu.cpp)
+        &fileMenu,
+        &clockMenu,
+        &othersMenu, // QR codes, microphone spectrum/record
+        &configMenu,
+    };
+#else
     _menuItems = {
         &wifiMenu,
         &bleMenu,
@@ -32,6 +46,7 @@ MainMenu::MainMenu() {
 #endif
         &configMenu,
     };
+#endif
 
     _totalItems = _menuItems.size();
 
