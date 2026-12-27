@@ -20,6 +20,11 @@
 #include "menu_items/ScriptsMenu.h"
 #include "menu_items/WifiMenu.h"
 #include "menu_items/WireToolsMenu.h"
+#if defined(LAZYBONES_DEVICE)
+#include "menu_items/TamaFiMenu.h"
+#include "menu_items/HaVoiceMenu.h"
+#include "menu_items/CalcMenu.h"
+#endif
 class MainMenu {
 public:
     FileMenu fileMenu;
@@ -40,6 +45,11 @@ public:
     LoRaMenu loraMenu;
     EthernetMenu ethernetMenu;
     WireToolsMenu wireToolsMenu;
+#endif
+#if defined(LAZYBONES_DEVICE)
+    TamaFiMenu tamaFiMenu;
+    HaVoiceMenu haVoiceMenu;
+    CalcMenu calcMenu;
 #endif
 
     MainMenu();

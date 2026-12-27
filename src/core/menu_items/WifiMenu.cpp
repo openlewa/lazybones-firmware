@@ -64,6 +64,7 @@ void WifiMenu::optionsMenu() {
     if (WiFi.getMode() & WIFI_MODE_STA && WiFi.isConnected()) {
         options.push_back({"AP info", displayAPInfo});
     }
+#if !defined(LAZYBONES_DEVICE)
     options.push_back({"Wifi Atks", wifi_atk_menu});
     options.push_back({"Evil Portal", [=]() {
                            // WebUI cleanup now handled automatically inside EvilPortal constructor
@@ -107,7 +108,8 @@ void WifiMenu::optionsMenu() {
     options.push_back({"WiFite", wifite_menu});
 #endif
     options.push_back({"WiFi Pass Recovery", wifi_recover_menu});
-#endif
+#endif // !LITE_VERSION
+#endif // !LAZYBONES_DEVICE
 
     options.push_back({"Config", [this]() { configMenu(); }});
 
