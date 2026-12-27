@@ -42,7 +42,7 @@ public:
     // Read one frame, timeout in ms (0 = non-blocking poll)
     WsFrame read(uint32_t timeoutMs = 3000);
 
-    bool isConnected() const;
+    bool isConnected();
     void close();
 
 private:

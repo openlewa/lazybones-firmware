@@ -65,7 +65,7 @@ bool WsClient::connect(const String &host, uint16_t port, const String &path, bo
     return false;
 }
 
-bool WsClient::isConnected() const {
+bool WsClient::isConnected() {
     if (!_connected) return false;
     if (_ssl) return _sslClient.connected();
     return _client.connected();
